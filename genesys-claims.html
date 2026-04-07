@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Genesys Claims - Member Claims</title>
+  <style>
+    :root{
+      --genesys-orange:#ff4f1f;
+      --genesys-dark:#1f1f1f;
+      --genesys-charcoal:#2e2e2e;
+      --genesys-light:#f7f7f8;
+      --genesys-border:#e5e7eb;
+      --genesys-muted:#6b7280;
+      --genesys-green:#0f9d58;
+      --genesys-red:#d93025;
+      --card-radius:18px;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;font-family:Arial, Helvetica, sans-serif;color:var(--genesys-dark);background:var(--genesys-light);}
+    .topbar{background:linear-gradient(90deg, var(--genesys-dark), #3b3b3b);color:white;padding:18px 28px;display:flex;align-items:center;justify-content:space-between;border-bottom:4px solid var(--genesys-orange);}
+    .brand{display:flex;align-items:center;gap:12px;font-weight:700;font-size:24px;}
+    .brand-badge{background:var(--genesys-orange);color:white;width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-weight:800;box-shadow:0 8px 18px rgba(255,79,31,.25);}
+    .top-actions{display:flex;gap:12px;align-items:center;font-size:14px;}
+    .page{max-width:1400px;margin:0 auto;padding:24px;}
+    .hero{background:white;border:1px solid var(--genesys-border);border-radius:24px;padding:24px;display:grid;grid-template-columns:1.2fr .8fr;gap:24px;box-shadow:0 10px 25px rgba(0,0,0,.04);}
+    .hero h1{margin:0 0 8px 0;font-size:34px;}
+    .hero p{margin:0;color:var(--genesys-muted);line-height:1.6;}
+    .search-wrap{margin-top:18px;display:flex;gap:12px;flex-wrap:wrap;}
+    input[type="text"]{flex:1;min-width:260px;padding:14px 16px;border:1px solid var(--genesys-border);border-radius:14px;font-size:15px;outline:none;}
+    button,.btn{border:none;background:var(--genesys-orange);color:white;padding:14px 18px;border-radius:14px;font-weight:700;cursor:pointer;text-decoration:none;display:inline-block;}
+    .btn.secondary{background:white;color:var(--genesys-orange);border:1px solid var(--genesys-orange);}
+    .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px;}
+    .stat{background:#fff7f4;border:1px solid #ffd4c8;border-radius:16px;padding:16px;}
+    .stat strong{display:block;font-size:24px;color:var(--genesys-orange);margin-bottom:6px;}
+    .layout{display:grid;grid-template-columns:340px 1fr;gap:24px;margin-top:24px;}
+    .card{background:white;border:1px solid var(--genesys-border);border-radius:var(--card-radius);padding:20px;box-shadow:0 10px 25px rgba(0,0,0,.04);}
+    .section-title{font-size:18px;margin:0 0 16px 0;}
+    .member-focus{position:sticky;top:20px;}
+    .avatar{width:68px;height:68px;border-radius:50%;background:var(--genesys-orange);color:white;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:700;margin-bottom:14px;}
+    .member-name{margin:0;font-size:26px;}
+    .subtle{color:var(--genesys-muted);font-size:14px;}
+    .detail-row{margin-top:14px;padding-top:14px;border-top:1px solid var(--genesys-border);}
+    .detail-row strong{display:block;font-size:12px;color:var(--genesys-muted);text-transform:uppercase;letter-spacing:.04em;margin-bottom:6px;}
+    .users-list .user-item{padding:12px 0;border-top:1px solid var(--genesys-border);}
+    .users-list .user-item:first-child{border-top:none;padding-top:0;}
+    .user-item.active{background:#fff7f4;padding:12px;border-radius:12px;border:1px solid #ffd4c8;}
+    .claims-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px;flex-wrap:wrap;}
+    table{width:100%;border-collapse:collapse;font-size:14px;}
+    th,td{padding:14px 12px;border-bottom:1px solid var(--genesys-border);text-align:left;vertical-align:top;}
+    th{color:var(--genesys-muted);font-size:12px;text-transform:uppercase;letter-spacing:.04em;}
+    .status{display:inline-block;padding:7px 10px;border-radius:999px;font-weight:700;font-size:12px;}
+    .approved{background:#e9f7ef;color:var(--genesys-green);}
+    .denied{background:#fdecec;color:var(--genesys-red);}
+    .amount{font-weight:700;}
+    .appeal-panel{margin-top:20px;background:#fff7f4;border:1px solid #ffd4c8;border-radius:16px;padding:18px;display:flex;justify-content:space-between;gap:16px;align-items:center;flex-wrap:wrap;}
+    .appeal-panel h3{margin:0 0 6px 0;}
+    .claim-note{color:var(--genesys-red);font-size:13px;font-weight:700;margin-top:4px;}
+    @media (max-width:1100px){.hero,.layout{grid-template-columns:1fr}.member-focus{position:static}}
+    @media (max-width:700px){.stats{grid-template-columns:1fr}.topbar{flex-direction:column;align-items:flex-start;gap:10px}h1{font-size:28px!important}}
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="brand">
+      <div class="brand-badge">G</div>
+      <div>Genesys Claims</div>
+    </div>
+    <div class="top-actions">
+      <span>Claims Workspace</span>
+      <span>|</span>
+      <span>Member Services</span>
+    </div>
+  </div>
+
+  <div class="page">
+    <section class="hero">
+      <div>
+        <h1>Claims Management Mockup</h1>
+        <p>Search members, review recent claims, and take action on approvals or denials in a Genesys-themed claims workspace.</p>
+        <div class="search-wrap">
+          <input id="userSearch" type="text" placeholder="Search members by name, email, phone, or claim number" value="Ethan Hunt" />
+          <button onclick="runSearch()">Search</button>
+        </div>
+        <div class="stats">
+          <div class="stat"><strong>9</strong>Total Claims</div>
+          <div class="stat"><strong>8</strong>Approved Claims</div>
+          <div class="stat"><strong>1</strong>Denied Claim</div>
+        </div>
+      </div>
+      <div class="card">
+        <h3 class="section-title">Search Result In Focus</h3>
+        <p style="margin-top:0;color:var(--genesys-muted);line-height:1.6;">Member record loaded for <strong>Ethan Hunt</strong>. Review address, contact information, and recent claim activity below.</p>
+        <div style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap;">
+          <a class="btn" href="#claimsTable">View Claims</a>
+          <a class="btn secondary" href="appeal.html">Appeal a Claim</a>
+        </div>
+      </div>
+    </section>
+
+    <div class="layout">
+      <aside class="member-focus">
+        <div class="card">
+          <div class="avatar">EH</div>
+          <h2 class="member-name">Ethan Hunt</h2>
+          <div class="subtle">Active Member Contact</div>
+
+          <div class="detail-row">
+            <strong>Address</strong>
+            1171 Club House Road<br />
+            Reston, Virginia, 20190, US
+          </div>
+          <div class="detail-row">
+            <strong>Phone</strong>
+            1-650-218-0036
+          </div>
+          <div class="detail-row">
+            <strong>Email</strong>
+            ethanhunt@gmail.com
+          </div>
+        </div>
+
+        <div class="card users-list" style="margin-top:18px;">
+          <h3 class="section-title">Recent Member Search Results</h3>
+          <div class="user-item active"><strong>Ethan Hunt</strong><br /><span class="subtle">Focused contact</span></div>
+          <div class="user-item"><strong>Emma Stone</strong><br /><span class="subtle">emma.stone@email.com</span></div>
+          <div class="user-item"><strong>Noah Bennett</strong><br /><span class="subtle">noah.bennett@email.com</span></div>
+          <div class="user-item"><strong>Olivia Chen</strong><br /><span class="subtle">olivia.chen@email.com</span></div>
+        </div>
+      </aside>
+
+      <main>
+        <div class="card">
+          <div class="claims-head">
+            <div>
+              <h3 id="claimsTable" class="section-title" style="margin-bottom:4px;">Claim History for Ethan Hunt</h3>
+              <div class="subtle">Nine recent claims are shown below, including one denial requiring appeal review.</div>
+            </div>
+            <a class="btn secondary" href="appeal.html">Open Appeal Workflow</a>
+          </div>
+
+          <table>
+            <thead>
+              <tr>
+                <th>Claim Number</th>
+                <th>Date of Service</th>
+                <th>Provider</th>
+                <th>Service</th>
+                <th>Amount</th>
+                <th>Status</th>
+                <th>Notes</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>AB56781</td><td>2026-01-09</td><td>Reston Family Care</td><td>Office Visit</td><td class="amount">$185.00</td><td><span class="status approved">Approved</span></td><td>Processed successfully</td></tr>
+              <tr><td>AB56782</td><td>2026-01-22</td><td>Virginia Imaging Center</td><td>X-Ray</td><td class="amount">$420.00</td><td><span class="status approved">Approved</span></td><td>Paid per plan coverage</td></tr>
+              <tr><td>AB56783</td><td>2026-02-04</td><td>Reston Specialist Group</td><td>Specialist Consult</td><td class="amount">$260.00</td><td><span class="status approved">Approved</span></td><td>Referral on file</td></tr>
+              <tr><td>AB56784</td><td>2026-02-18</td><td>Sunrise Labs</td><td>Blood Panel</td><td class="amount">$145.00</td><td><span class="status approved">Approved</span></td><td>Lab services covered</td></tr>
+              <tr><td>AB56785</td><td>2026-03-02</td><td>Metro Physical Therapy</td><td>PT Session</td><td class="amount">$210.00</td><td><span class="status approved">Approved</span></td><td>Visit count within benefit</td></tr>
+              <tr><td>AB56786</td><td>2026-03-11</td><td>Reston Pharmacy</td><td>Prescription Claim</td><td class="amount">$58.00</td><td><span class="status approved">Approved</span></td><td>Copay applied</td></tr>
+              <tr><td>AB56787</td><td>2026-03-19</td><td>Capital Women's Imaging</td><td>Diagnostic Imaging</td><td class="amount">$510.00</td><td><span class="status approved">Approved</span></td><td>Pre-auth confirmed</td></tr>
+              <tr><td>AB56788</td><td>2026-03-28</td><td>Downtown Urgent Care</td><td>Urgent Care Visit</td><td class="amount">$199.00</td><td><span class="status approved">Approved</span></td><td>Eligible emergency/urgent service</td></tr>
+              <tr>
+                <td>AB56789</td>
+                <td>2026-04-03</td>
+                <td>Premier Specialty Center</td>
+                <td>Outpatient Consultation</td>
+                <td class="amount">$630.00</td>
+                <td><span class="status denied">Denied</span></td>
+                <td>Out of network provider<div class="claim-note">Appeal available</div></td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div class="appeal-panel">
+            <div>
+              <h3>Denied Claim: AB56789</h3>
+              <div class="subtle">Reason: Out of network provider. Start the appeal process to submit documentation and request a review.</div>
+            </div>
+            <a class="btn" href="appeal.html">Appeal Claim AB56789</a>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    function runSearch() {
+      const q = document.getElementById('userSearch').value.trim().toLowerCase();
+      if (!q || q.includes('ethan') || q.includes('hunt') || q.includes('ab56789') || q.includes('gmail') || q.includes('650')) {
+        alert('Member found: Ethan Hunt is now in focus.');
+      } else {
+        alert('Mock search complete. No exact match found, staying on Ethan Hunt.');
+      }
+    }
+  </script>
+</body>
+</html>

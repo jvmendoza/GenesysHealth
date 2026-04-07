@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Appeal Claim AB56789 - Genesys Claims</title>
+  <style>
+    :root{
+      --genesys-orange:#ff4f1f;
+      --genesys-dark:#1f1f1f;
+      --genesys-light:#f7f7f8;
+      --genesys-border:#e5e7eb;
+      --genesys-muted:#6b7280;
+      --genesys-red:#d93025;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;font-family:Arial, Helvetica, sans-serif;background:var(--genesys-light);color:var(--genesys-dark);}
+    .topbar{background:linear-gradient(90deg, var(--genesys-dark), #3b3b3b);color:white;padding:18px 28px;border-bottom:4px solid var(--genesys-orange);}
+    .page{max-width:960px;margin:0 auto;padding:28px 24px 40px;}
+    .card{background:white;border:1px solid var(--genesys-border);border-radius:20px;padding:24px;box-shadow:0 10px 25px rgba(0,0,0,.04);margin-bottom:18px;}
+    h1,h2{margin-top:0}
+    .tag{display:inline-block;padding:8px 12px;border-radius:999px;background:#fdecec;color:var(--genesys-red);font-weight:700;font-size:12px;text-transform:uppercase;letter-spacing:.04em;margin-bottom:12px;}
+    .grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+    label{display:block;font-size:13px;color:var(--genesys-muted);margin-bottom:6px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;}
+    input,select,textarea{width:100%;border:1px solid var(--genesys-border);border-radius:14px;padding:13px 14px;font-size:15px;font-family:inherit;outline:none;background:white;}
+    textarea{min-height:120px;resize:vertical;}
+    .btn{border:none;background:var(--genesys-orange);color:white;padding:14px 18px;border-radius:14px;font-weight:700;cursor:pointer;text-decoration:none;display:inline-block;}
+    .btn.secondary{background:white;color:var(--genesys-orange);border:1px solid var(--genesys-orange);}
+    .actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px;}
+    .subtle{color:var(--genesys-muted);line-height:1.6;}
+    @media (max-width:700px){.grid{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+  <div class="topbar"><strong>Genesys Claims</strong> - Claim Appeal Workflow</div>
+
+  <div class="page">
+    <div class="card">
+      <div class="tag">Claim Appeal</div>
+      <h1>Appeal Claim AB56789</h1>
+      <p class="subtle">Use this mock workflow to document and submit an appeal for Ethan Hunt's denied claim. The claim was denied because the provider was out of network.</p>
+    </div>
+
+    <div class="card">
+      <h2>Claim Summary</h2>
+      <div class="grid">
+        <div><label>Member Name</label><input value="Ethan Hunt" readonly /></div>
+        <div><label>Claim Number</label><input value="AB56789" readonly /></div>
+        <div><label>Date of Service</label><input value="2026-04-03" readonly /></div>
+        <div><label>Denial Reason</label><input value="Out of network provider" readonly /></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Appeal Intake</h2>
+      <div class="grid">
+        <div>
+          <label>Appeal Type</label>
+          <select>
+            <option>Medical Necessity Review</option>
+            <option selected>Out of Network Exception Request</option>
+            <option>Claim Reprocessing Request</option>
+            <option>Member Submitted Appeal</option>
+          </select>
+        </div>
+        <div>
+          <label>Requested By</label>
+          <select>
+            <option selected>Member</option>
+            <option>Provider Office</option>
+            <option>Authorized Representative</option>
+          </select>
+        </div>
+      </div>
+
+      <div style="margin-top:16px;">
+        <label>Appeal Notes</label>
+        <textarea>Request review of denied claim AB56789. Member is asking for reconsideration of out-of-network denial and will provide supporting documentation.</textarea>
+      </div>
+
+      <div style="margin-top:16px;">
+        <label>Supporting Documentation</label>
+        <input type="text" value="Referral letter, specialist note, and provider invoice" />
+      </div>
+
+      <div class="actions">
+        <button class="btn" onclick="submitAppeal()">Submit Appeal</button>
+        <a class="btn secondary" href="genesys-claims.html">Back to Claims Page</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function submitAppeal() {
+      alert('Mock appeal submitted for claim AB56789.');
+    }
+  </script>
+</body>
+</html>
